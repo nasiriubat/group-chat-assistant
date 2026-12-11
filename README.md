@@ -57,7 +57,7 @@ quote of the message it came from, or says it does not know.
 - Embeddings and the reranker run locally on CPU. No chat text leaves the box
   until the answer step.
 
-Status: v1.3.3. Admin panel and setup wizard at `http://localhost:8000/admin`.
+Status: v1.3.4. Admin panel and setup wizard at `http://localhost:8000/admin`.
 Measured numbers in [docs/EVAL.md](docs/EVAL.md), the runbook in
 [docs/OPERATIONS.md](docs/OPERATIONS.md), running it on a CSC cPouta or Google
 Cloud VM in [docs/DEPLOY.md](docs/DEPLOY.md), the threat model and its gaps in

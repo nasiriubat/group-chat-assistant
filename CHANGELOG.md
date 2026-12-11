@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.3.4 — 11 December 2026
+
+**Dependencies with published advisories, brought up to date.** Nothing changes
+in the panel or in how the assistant answers. The audits that run in CI had
+started to fail on advisories published since September: `undici` and `qs` in
+the gateway, `filelock` and `soupsieve` in the app. Both lock files are
+regenerated and both audits report nothing known.
+
+- Gateway: `undici` 7.30.5, `pino` 10.4.0, `discord.js` 14.28.1, `grammy`
+  1.48.0. `undici` stays on 7 on purpose: that is the major Slack's socket was
+  measured against in v1.3.2.
+- App: `fastapi` 0.165.0, `uvicorn` 0.54.0, `psycopg` 3.3.9, `fastembed` 0.9.1,
+  `python-multipart` 0.0.34, `pdfplumber` 0.11.11, and for the tests `pytest`
+  9.1.1, `ruff` 0.17.6, `pytest-httpx` 0.36.2.
+- `fastembed` 0.9 lists the int8 `bge-reranker-v2-m3` export itself, so the
+  app no longer registers it as a custom model. The file is the same one, from
+  the same pinned commit, and nothing is downloaded again.
+- `magika` stays at 0.6.3: `markitdown` 0.1.7 does not accept 1.x.
+- Both base images move to their current digests.
+
 ## v1.3.3 — 16 September 2026
 
 **Finding one conversation among dozens.** The Groups page and the wizard's
