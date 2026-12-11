@@ -5,21 +5,17 @@ import time
 from contextlib import nullcontext
 from functools import cache
 
-from fastembed.common.model_description import ModelSource
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 import db
 import embed
 import models
 
-RERANKER = "BAAI/bge-reranker-v2-m3"
-# BAAI publishes no ONNX for v2-m3 and fastembed ships only the weaker base model,
-# which misranked English test questions. This is the onnx-community export of
-# the official weights, pinned to a commit in models.py; ONNX carries weights
-# only, no executable code.
-TextCrossEncoder.add_custom_model(
-    RERANKER, sources=ModelSource(hf=models.RERANKER[0]), model_file=models.RERANKER[2][0]
-)
+# The int8 export of the official v2-m3 weights by onnx-community, which
+# fastembed lists itself since 0.9. The base model it shipped before misranked
+# English test questions. The file still comes from the commit pinned in
+# models.py; ONNX carries weights only, no executable code.
+RERANKER = "BAAI/bge-reranker-v2-m3-int8"
 
 
 @cache
