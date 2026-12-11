@@ -5,6 +5,20 @@ recorded manual check behind it; the panel's pages were walked in a real
 browser on desktop and at phone width on 5 Sept 2026, with no automated
 accessibility check.
 
+## The v1.3.4 dependency update (11 Dec 2026)
+
+Unit tests, both audits and both image builds pass in CI. Not done:
+
+- No channel was run against a live account with the new gateway packages
+  (`undici` 7.30.5, `pino` 10.4.0, `discord.js` 14.28.1, `grammy` 1.48.0).
+  Slack's keepalive is the one to watch, since it broke on an undici major
+  before; `undici` stayed on 7 for that reason.
+- The stack was not started with `docker compose up` on the new base image
+  digests; CI builds the images and imports the modules, nothing more.
+- The reranker is now loaded under fastembed's own name for the same int8
+  file. The eval set was not rerun; the weights and the pinned commit are
+  unchanged, so the numbers should be too.
+
 ## The v1.3 panel (walked in Chromium, 15 Sept 2026)
 
 Checked: flash and htmx error toasts, success toasts fading while errors
