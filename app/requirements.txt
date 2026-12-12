@@ -18,4 +18,4 @@ pdfplumber==0.11.11
 magika==0.6.3
 # Transitive, with published advisories below these versions.
 pillow>=12.3.0
-starlette>=1.3.1
+starlette>=1.10.0
